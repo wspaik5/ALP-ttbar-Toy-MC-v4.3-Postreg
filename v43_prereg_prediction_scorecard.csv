@@ -1,0 +1,10 @@
+ID,Tier,Description,Criterion,Value,Status
+C1,Core (primary),"Without a floor, the fine-resolution gain survives at the overlay","paired-bootstrap 95% upper bound of R_cat(k, 100) < 1 for k = 0.25 and k = 0.5 (model background)","[0.7903023643, 0.8091970771]",CONFIRMED
+C2,Core,The gain shrinks as the resolution worsens,"R_cat(0.25, 100) < R_cat(1, 100) < R_cat(1.5, 100)","[0.7608972495, 0.8429514467, 1.0019308386]",CONFIRMED
+C3,Core,No category information at k = 1.5,"|1 - R_cat(1.5, x)| < 0.05 for x = 0 and x = 100","[0.996035013, 1.0019308386]",CONFIRMED
+C4,Core,At the toy resolution the overlay gain is resolved without a floor,"paired-bootstrap 95% upper bound of R_cat(1, 100) < 1",0.886956762,CONFIRMED
+S1,Secondary,Without overlay the toy-resolution gain is not resolved,"paired-bootstrap 95% upper bound of R_cat(1, 0) >= 1",1.005868534,CONFIRMED
+S2,Secondary,"Where the cut leaves real background, model and floor agree","|R_cat(1, 100) - R_cat_floor(1, 100)| < 0.03","[0.8429514467, 0.8422591426]",CONFIRMED
+S3,Secondary,The cut does not sculpt the mass shape at the toy resolution,"shape G-test p >= 0.01 in both categories at (1, 0) and (1, 100)","[0.2480668784, 0.615595945, 0.0613192331, 0.8794697061]",CONFIRMED
+D1,Diagnostic,Releasing the full-tag cut weakens the joint limit,UL_joint(released)/UL_joint(cut) > 1 in every cell,"[1.279258756, 1.4166484006, 1.7152284769, 1.811878847, 2.1263531163, 2.1848443176, 2.3652450076, 2.390919696]",CONFIRMED
+OVERALL,,Overall verdict,,,SUPPORTED
