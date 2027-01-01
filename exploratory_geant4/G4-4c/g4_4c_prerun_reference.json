@@ -1,0 +1,54 @@
+{
+ "note": "G4-4c pre-run reference from G4-4b CSVs (Si 0.9 mm, normal incidence, non-triplet only). thetaE = opening_conv_mrad x E_GeV (= MeV rad). Written before G4-4c.",
+ "written_utc": "2026-12-28T02:03:39.400382Z",
+ "values": {
+  "A_75GeV": {
+   "n": 1504,
+   "q68_MeV": 0.8193503342661107,
+   "q50_MeV": 0.4774827530091099,
+   "thetaE_mode_bin": 2.125,
+   "thetaE_median": 4.318364527198474,
+   "mass_conv_median": 2.2312816155994195
+  },
+  "A_100GeV": {
+   "n": 1459,
+   "q68_MeV": 0.7989720179378108,
+   "q50_MeV": 0.49354925691141394,
+   "thetaE_mode_bin": 1.625,
+   "thetaE_median": 4.223299022337669,
+   "mass_conv_median": 2.2220588588962773
+  },
+  "A_200GeV": {
+   "n": 1450,
+   "q68_MeV": 0.7894121205606363,
+   "q50_MeV": 0.46123547515042274,
+   "thetaE_mode_bin": 1.625,
+   "thetaE_median": 4.40118614648393,
+   "mass_conv_median": 2.2973125707612887
+  },
+  "C_75GeV": {
+   "n": 1423,
+   "q68_MeV": 5.337365668645548,
+   "q50_MeV": 3.9932782188425096,
+   "thetaE_mode_bin": 6.875,
+   "thetaE_median": 15.694085472991814,
+   "mass_conv_median": 6.6942195091358325
+  },
+  "C_100GeV": {
+   "n": 1405,
+   "q68_MeV": 6.2020858296720744,
+   "q50_MeV": 4.675379558353158,
+   "thetaE_mode_bin": 10.375,
+   "thetaE_median": 19.71379701632618,
+   "mass_conv_median": 8.065845137365452
+  },
+  "C_200GeV": {
+   "n": 1404,
+   "q68_MeV": 8.615000762003953,
+   "q50_MeV": 6.705442917792915,
+   "thetaE_mode_bin": 8.375,
+   "thetaE_median": 25.95644976048098,
+   "mass_conv_median": 10.36456727494079
+  }
+ }
+}

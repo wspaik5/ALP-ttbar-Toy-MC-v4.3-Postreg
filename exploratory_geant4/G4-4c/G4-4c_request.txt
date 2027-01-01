@@ -1,0 +1,58 @@
+[ALP-ttbar Toy MC — Geant4 교차 점검 요청: G4-4c  5D 변환 모델의 물리적 타당성 확인]
+
+■ 배경
+G4-4b에서 G4BetheHeitler5DModel(공식 FTFP_BERT_EMZ)로 0.9 mm Si에 75/100/200 GeV 광자를
+넣었을 때, triplet을 뺀 핵 변환의 반동 운동량 q68이 5.34 / 6.20 / 8.62 MeV/c였습니다
+(원본 CSV에서 독립적으로 다시 계산해 같은 값을 얻음). 같은 조건에서 BetheHeitlerLPM은 약 0.8 MeV/c입니다.
+Bernard, arXiv:1802.08253 (NIM A 899 (2018) 85) Fig. 6은 q68을 에너지의 함수로 보여 주고,
+고에너지에서 약 0.3–0.45 MeV/c 수준으로 읽힙니다(읽은 값과 단위는 이번에 다시 확인 요청).
+또 G4-4b의 5D 사이 각 × 에너지(θ₊₋·E)는 최빈값이 약 7–10 MeV·rad이고 에너지에 따라 커지는데,
+같은 논문 Fig. 7은 아르곤에서 에너지와 무관하게 최빈값 1.6(Olsen 고에너지 근사)을 보여 줍니다.
+이번 요청의 목적은 이 차이가 (1) 표적 물질, (2) 수치 정밀도, (3) Geant4 구현·설정, (4) 추적(tracking)과
+기록 방법, (5) 변수 정의·단위 중 어디에서 오는지 가리는 것입니다.
+사전 기준값 파일: g4_4c_prerun_reference.json (MD5 07c9dfbff731ab386e2a11b98f41ebbf).
+
+■ 공통 규칙 (G4-4, G4-4b와 같음)
+1. 사양을 바꾸지 말고 실행해 주세요. 바꿔야 하면 실행 전에 이유와 함께 알려 주세요.
+2. 결과를 해석하거나 toy 모델과 비교하지 말고 숫자와 파일만 주세요. 단, Part 0의 논문 읽기 값은 예외입니다.
+3. ZIP 하나: 코드, run.sh, 모든 로그(경고 포함), CSV, 환경 정보(Geant4 정확한 버전, 빌드 옵션),
+   SHA256SUMS, README.txt(사양과 달라진 점, 없으면 "없음"). 요약 txt도 함께 주세요.
+4. 같은 시드로 한 번 더 실행해 결과가 같은지 확인해 주세요.
+5. 각 실행 로그에 실제 conv 모델, 각도 생성기, 에너지 구간, EM 파라미터 전체
+   (/process/em/printParameters 또는 G4EmParameters::Dump)를 남겨 주세요.
+
+■ Part 0 — 논문 값 읽기 (실행 전, 따로 기록)
+- arXiv:1802.08253 Fig. 6(q68 vs E′)과 Fig. 7(θ₊₋·E 분포)의 축 변수, 단위, E′의 정의를 본문에서 찾아 인용 위치와 함께 적어 주세요.
+- Fig. 6의 핵 변환(왼쪽) 곡선을 He, Ar, Rn, isolated 각각 디지털화해 CSV로 주세요(E′, q68, 읽기 불확도).
+- Fig. 7의 최빈값 1.6의 단위(MeV·rad인지, mₑ 단위인지)를 확인해 주세요.
+- 가능하면 Bernard, arXiv:2102.00985(쌍 불변질량 스펙트럼과 Borsellino 해석식 비교)의 해당 그림 값도 같은 방식으로 주세요.
+
+■ Part 1 — 모델 단독 표본 (추적 없음)
+- G4BetheHeitler5DModel과 G4PairProductionRelModel/BetheHeitlerLPM 각각을 초기화한 뒤
+  SampleSecondaries를 직접 반복 호출해 2차 입자만 얻습니다(기하·추적·스텝 없음).
+- 물질: G4_He, G4_Ar, G4_Si, G4_Rn (각 원소 단일 물질)
+- 광자 에너지: 10 MeV, 100 MeV, 1 GeV, 10 GeV, 75 GeV, 100 GeV, 200 GeV, 1 TeV, 10 TeV
+- 각 조합 200,000회. 5D 모델은 핵 변환과 triplet을 구분해 기록(설정으로 분리할 수 있으면 분리, 아니면 플래그).
+- 시드 46001부터 조합 순서대로.
+- 기록(한 줄 = 한 변환): material, E, model, type(nuclear/triplet), e+·e−(및 반동 입자가 생성되면 반동) 4원운동량,
+  q_vec = k − p₊ − p₋ (3성분), |q|, q_T, 에너지 보존 잔차 E − E₊ − E₋ − E_recoil,
+  θ₊₋, θ₊₋·E, 쌍 불변질량, x₊ = E₊/E.
+- 수치 정밀도: q를 double과 long double(또는 고정밀) 두 방식으로 계산해 차이를 기록.
+- 요약: 조합별 q68, q50, θ₊₋·E 최빈값(빈 폭 명시)과 중앙값, 질량 5/16/50/84/95% 값.
+
+■ Part 2 — 추적 포함 (G4-4b와 같은 방식, 얇은 표적)
+- G4_Ar과 G4_Si 판, 두께 10 μm와 0.9 mm, 자기장 없음, 수직 입사.
+- 광자 10 GeV, 100 GeV, 200 GeV, 각 500,000개(얇은 판은 변환 수가 적으므로 변환 1,000건 이상이 되도록 늘려도 됨, README에 기록).
+- 물리 리스트 FTFP_BERT_EMZ(공식 경로)와 FTFP_BERT.
+- G4-4b와 같은 열 + Part 1의 추가 열. 변환 직후 값은 G4-4b처럼 딸 트랙 첫 스텝 시작값과,
+  가능하면 변환 스텝의 post-step secondaries 목록에서 직접 읽은 값을 둘 다 기록(두 방식 차이 확인용).
+
+■ Part 3 — 설정 점검
+- G4BetheHeitler5DModel에서 바꿀 수 있는 옵션(변환 유형, 반동 생성 여부, 편광, isolated target 등)의
+  현재 값을 로그로 남기고, 기본값 외에 다른 값이 쓰였는지 확인.
+- 로그의 "BetheHeitler5D … ModifiedTsai"에서 각도 생성기가 실제로 5D 샘플링에 쓰이는지,
+  아니면 표시만 되는지 소스 코드(11.5.0 G4BetheHeitler5DModel.cc)의 해당 줄 번호와 함께 적어 주세요.
+- Geant4 11.5.0 release notes에서 5D 모델 관련 변경 사항이 있으면 적어 주세요.
+
+■ 하지 않을 것
+재구성, 검출기 응답, 결과 해석, 결과를 보고 사양 바꾸기.

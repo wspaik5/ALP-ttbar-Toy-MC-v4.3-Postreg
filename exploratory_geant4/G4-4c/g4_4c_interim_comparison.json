@@ -1,0 +1,315 @@
+{
+ "note": "G4-4c interim_35 comparison: Geant4 11.5.0 direct model sampling (nuclear) vs Bernard 2018 Fig.6 digitized (q68). Exploratory, not registered.",
+ "rows": [
+  {
+   "material": "G4_Ar",
+   "E_MeV": 100000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 7.180937301833879,
+   "q68_paper_Fig6": 0.3634980454518917,
+   "thetaE_mode": 8.125,
+   "mass50": 8.731613130309032
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 200000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 10.35919918956987,
+   "q68_paper_Fig6": 0.3634980454518917,
+   "thetaE_mode": 13.875,
+   "mass50": 12.164536263529424
+  },
+  {
+   "material": "G4_He",
+   "E_MeV": 10.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.8846408307914886,
+   "q68_paper_Fig6": 0.8835284374806125,
+   "thetaE_mode": 1.375,
+   "mass50": 1.648764790608706
+  },
+  {
+   "material": "G4_He",
+   "E_MeV": 100.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.4687753677268227,
+   "q68_paper_Fig6": 0.46496555280647717,
+   "thetaE_mode": 1.625,
+   "mass50": 1.8601599729579392
+  },
+  {
+   "material": "G4_He",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.6006724804688868,
+   "q68_paper_Fig6": 0.3189096333982857,
+   "thetaE_mode": 1.625,
+   "mass50": 2.2313863487643046
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 10.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.8854449487255376,
+   "q68_paper_Fig6": 0.8835356938922525,
+   "thetaE_mode": 1.625,
+   "mass50": 1.6484643776472738
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 100.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.4966795131607699,
+   "q68_paper_Fig6": 0.4955411458358045,
+   "thetaE_mode": 1.625,
+   "mass50": 1.8887309534956565
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.6466802152388497,
+   "q68_paper_Fig6": 0.385883013351484,
+   "thetaE_mode": 1.625,
+   "mass50": 2.248639224326304
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 10.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.8863557817491563,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 1.625,
+   "mass50": 1.6500360133083598
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 100.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.495079190415962,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 1.625,
+   "mass50": 1.885404954379675
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.6470763567773906,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 1.875,
+   "mass50": 2.2578312363379758
+  },
+  {
+   "material": "G4_Rn",
+   "E_MeV": 10.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.8884764533351014,
+   "q68_paper_Fig6": 0.8898252699241955,
+   "thetaE_mode": 1.375,
+   "mass50": 1.65508821425023
+  },
+  {
+   "material": "G4_Rn",
+   "E_MeV": 100.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.5318149879747672,
+   "q68_paper_Fig6": 0.5318299926506715,
+   "thetaE_mode": 1.875,
+   "mass50": 1.927408945814291
+  },
+  {
+   "material": "G4_Rn",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 0.6602038952113504,
+   "q68_paper_Fig6": 0.4522882150858984,
+   "thetaE_mode": 1.625,
+   "mass50": 2.264228768013645
+  },
+  {
+   "material": "G4_He",
+   "E_MeV": 10.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.8352440410231426,
+   "q68_paper_Fig6": 0.8835284374806125,
+   "thetaE_mode": 2.125,
+   "mass50": 1.8881638032109664
+  },
+  {
+   "material": "G4_He",
+   "E_MeV": 100.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7856640333324073,
+   "q68_paper_Fig6": 0.46496555280647717,
+   "thetaE_mode": 2.125,
+   "mass50": 2.073915301883715
+  },
+  {
+   "material": "G4_He",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7760283286613215,
+   "q68_paper_Fig6": 0.3189096333982857,
+   "thetaE_mode": 1.875,
+   "mass50": 2.1611042168374706
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 10.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.8326236996216323,
+   "q68_paper_Fig6": 0.8835356938922525,
+   "thetaE_mode": 1.875,
+   "mass50": 1.886678679823705
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 100.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7860379193362215,
+   "q68_paper_Fig6": 0.4955411458358045,
+   "thetaE_mode": 2.125,
+   "mass50": 2.0874229084647773
+  },
+  {
+   "material": "G4_Ar",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7787551744780594,
+   "q68_paper_Fig6": 0.385883013351484,
+   "thetaE_mode": 2.125,
+   "mass50": 2.18837595353204
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 10.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.8401588511876088,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 1.889837291928669
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 100.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.786932736299396,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 2.083649572181342
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7808000716215869,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 2.184314854746242
+  },
+  {
+   "material": "G4_Rn",
+   "E_MeV": 10.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.8363597560751503,
+   "q68_paper_Fig6": 0.8898252699241955,
+   "thetaE_mode": 2.125,
+   "mass50": 1.8950430810055587
+  },
+  {
+   "material": "G4_Rn",
+   "E_MeV": 100.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7871150172771854,
+   "q68_paper_Fig6": 0.5318299926506715,
+   "thetaE_mode": 2.125,
+   "mass50": 2.0830385972657908
+  },
+  {
+   "material": "G4_Rn",
+   "E_MeV": 1000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7786311204828756,
+   "q68_paper_Fig6": 0.4522882150858984,
+   "thetaE_mode": 2.125,
+   "mass50": 2.185449892302426
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 10000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 1.783348333572093,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.625,
+   "mass50": 3.119961589046816
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 75000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 5.361368965177152,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 6.625,
+   "mass50": 6.764310165772258
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 100000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 6.207155681696412,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 7.875,
+   "mass50": 7.729332330845282
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 200000.0,
+   "model": "BetheHeitler5D",
+   "q68_G4": 8.855226537621629,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 10.125,
+   "mass50": 10.593808181239952
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 10000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7791203544716332,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 2.2253878428885328
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 75000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.779452632211833,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 2.2289030057831614
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 100000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7800002500648531,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 2.234288047093393
+  },
+  {
+   "material": "G4_Si",
+   "E_MeV": 200000.0,
+   "model": "BetheHeitlerLPM",
+   "q68_G4": 0.7834256819115,
+   "q68_paper_Fig6": null,
+   "thetaE_mode": 2.125,
+   "mass50": 2.238420490030915
+  }
+ ],
+ "Fig1_Si40GeV_mu_minus_2me_median": {
+  "Borsellino": 1.08,
+  "Bernard_G4_5D_MC": 1.13
+ }
+}
