@@ -1,0 +1,290 @@
+G4-4b | Geant4 11.5.0 | Summary only. Full event CSVs and logs are in G4-4b_Geant4.zip.
+
+configuration,config_id,energy_GeV,angle_deg,seed,incident,conversions,probability_percent,binomial_se_pp,triplets,triplet_percent,mass_n,q05_MeV,q16_MeV,q50_MeV,q84_MeV,q95_MeV,both_exited,both_plane,same_seed_identical
+A,1,75,0,45001,200000,1504,0.752000,0.019317673,0,0.0,1504,1.2092319523975497,1.4485304523483005,2.2312816155994195,4.3988755744868,8.65188700269233,1504,1504,True
+A,2,100,0,45002,200000,1459,0.729500,0.019028640,0,0.0,1459,1.225216837838413,1.4440695943957513,2.2220588588962773,4.379493506258568,7.9545038843048115,1459,1459,True
+A,3,200,0,45003,200000,1450,0.725000,0.018970289,0,0.0,1450,1.213933021883532,1.4386536439693394,2.2973125707612887,4.734763404283803,8.780146246665652,1450,1450,True
+B,1,75,0,45001,200000,1488,0.744000,0.019215419,87,5.846774193548387,1488,1.6663972719472073,2.6936147694734216,6.366096763400903,18.871967588439478,45.046741532590985,1488,1488,True
+B,2,100,0,45002,200000,1499,0.749500,0.019285778,102,6.804536357571714,1499,1.8701800566852949,2.9917051284463185,7.302448888709225,22.52994665936695,50.273306972458684,1499,1499,True
+B,3,200,0,45003,200000,1538,0.769000,0.019533131,100,6.501950585175552,1538,2.114915038129296,3.625461161486889,9.290574826087788,28.81350519645935,66.48116699671756,1538,1538,True
+C,1,75,0,45001,200000,1522,0.761000,0.019432046,99,6.504599211563732,1522,1.6325619788607808,2.6998266786733556,6.293920715143248,18.12117127153136,43.22971569268909,1522,1522,True
+C,2,100,0,45002,200000,1502,0.751000,0.019304922,97,6.458055925432756,1502,1.9055182031156812,3.0044958062285914,7.391895138779125,23.261131510020913,54.8470611611554,1502,1502,True
+C,3,200,0,45003,200000,1501,0.750500,0.019298543,97,6.4623584277148565,1501,2.082870728304118,3.7409334345157834,9.515636862100159,28.41467714126472,68.6980473346996,1501,1501,True
+D,1,75,0,45001,200000,1522,0.761000,0.019432046,99,6.504599211563732,1522,1.6325619788607808,2.6998266786733556,6.293920715143248,18.12117127153136,43.22971569268909,1522,1522,True
+D,2,100,0,45002,200000,1502,0.751000,0.019304922,97,6.458055925432756,1502,1.9055182031156812,3.0044958062285914,7.391895138779125,23.261131510020913,54.8470611611554,1502,1502,True
+D,3,200,0,45003,200000,1501,0.750500,0.019298543,97,6.4623584277148565,1501,2.082870728304118,3.7409334345157834,9.515636862100159,28.41467714126472,68.6980473346996,1501,1501,True
+
+G4-4b | Geant4 11.5.0 | ALP–ttbar Toy MC
+사양과 달라진 점: 없음
+
+A  geant4_pybind.FTFP_BERT() 내장 클래스
+B  C++ FTFP_BERT 파생 클래스. 부모 ConstructProcess() 직후 GammaGeneralProcess
+   안의 conv에서 빈 모델 슬롯을 확인하고 G4BetheHeitler5DModel을 SetEmModel로 지정.
+   다른 프로세스 및 다중산란 설정은 변경하지 않음.
+C  C++ G4PhysListFactory::GetReferencePhysList("FTFP_BERT_EMZ") 반환값을
+   C++ G4RunManager::SetUserInitialization에 직접 전달. 생성자 수동 등록 없음.
+D  G4-4의 Python EMZ 클래스 및 생성자 8개 직접 등록 순서, 컷 설정 그대로 사용.
+   G4-4와 같이 로그와 CSV를 닫은 뒤 os._exit로 중복 소멸 방지.
+B/C는 bridge.cc를 컴파일하고 Python 모듈에 포함된 동일 Geant4 심벌에 동적 연결.
+실제 변환과 msc 모델, 에너지 구간, 컷은 results/logs/의 실행별 원본 로그 참조.
+
+config_id    GeV    deg    seed    N (각 구성, 각 회차)
+1             75      0    45001   200000
+2            100      0    45002   200000
+3            200      0    45003   200000
+독립된 serial 프로세스마다 시작 전 G4Random.setTheSeed. 최초 2400000, 반복 2400000.
+세계 G4_Galactic 1 m 정육면체, 자기장 없음. 광자 (0,0,-1) mm에서 +z 방향.
+G4_Si 200 × 200 × 0.9 mm, z=0~0.9 mm. 전방 가상 평면 z=10.9 mm.
+G4-4와 같이 Si 첫 출구에서 진공 내 직선 전파. 재구성 및 검출기 응답 없음.
+
+results/{A,B,C,D}/{first,repeat}/c{1,2,3}.csv
+기존 G4-4와 같이 1차 광자가 Si에서 conv로 변환된 사건마다 한 행.
+event_id는 0~199999. ep 양전자, em 전자. conv는 직접 생성된 딸 트랙의 첫 스텝 시작.
+exit은 첫 Si 출구, plane은 전방 평면. 누락된 값은 공란.
+위치 mm, 운동량 GeV/c, 각도 mrad, 질량 MeV/c², separation_um μm.
+recoil_px, recoil_py, recoil_pz = 변환 스텝 직전 광자 운동량 − ep − em (GeV/c).
+mass_conv_MeV는 두 입자의 전자 질량을 포함한 4원운동량 합의 불변질량.
+triplet_flag는 같은 변환의 추가 전자 트랙 관측 시 1, 그 외 0.
+G4-4처럼 낮은 track ID 전자를 쌍에 사용. Geant4 v11.5.0의
+G4BetheHeitler5DModel.cc 생성 순서는 LeptonMinus, LeptonPlus, Recoil.
+
+results/summary.csv는 first만 집계. probability_percent = 100 × 변환 수 / 입사 수.
+binomial_se_pp = 100 sqrt(p(1-p)/N), p는 변환 확률. triplet_percent = 100 × triplets / 변환 수.
+q05~q95는 mass_conv_MeV 오름차순에서 0 기준 (n−1)q 위치의 선형 보간.
+results/verification.log는 first/repeat CSV 바이트 및 SHA-256 대조, 수치 검산 기록.
+환경, 시작 및 종료 UTC는 results/environment.txt, start_utc.txt, end_utc.txt 참조.
+stdout과 stderr는 각 로그에 함께 기록. 루트의 cmake.log는 준비 단계 설치 기록으로
+실제 브리지 빌드는 g++만 사용. SHA256SUMS는 목록 자체를 제외한 전체 파일 대상.
+
+
+
+A 1 1504 1504 1504 1504 first 3b3511d752c9400f8da74b7d38285f5fda902c4e45f4ac116ca0ce4b69897647 repeat 3b3511d752c9400f8da74b7d38285f5fda902c4e45f4ac116ca0ce4b69897647 PASS
+A 2 1459 1459 1459 1459 first 54af035a1e5d5a90368d942a21aac54f0bcd29f2a592e4c5541621e790da2b74 repeat 54af035a1e5d5a90368d942a21aac54f0bcd29f2a592e4c5541621e790da2b74 PASS
+A 3 1450 1450 1450 1450 first f5c724256b445153669673746b5773a9f2057d09fcf74e3a3a8e0dc7c6cc6ef6 repeat f5c724256b445153669673746b5773a9f2057d09fcf74e3a3a8e0dc7c6cc6ef6 PASS
+B 1 1488 1488 1488 1488 first cc54c092674909d61e123cae113f06916982d6b55b616c8ee8bba0f8b69621bd repeat cc54c092674909d61e123cae113f06916982d6b55b616c8ee8bba0f8b69621bd PASS
+B 2 1499 1499 1499 1499 first cc8dc41519c4255805cb6e8b244d7213ecd494283c545d3253b96fe5ed4b609f repeat cc8dc41519c4255805cb6e8b244d7213ecd494283c545d3253b96fe5ed4b609f PASS
+B 3 1538 1538 1538 1538 first f7c36e2e66de0858a50919c951318b5051ac76b2a7c10e3cb9758580e492b057 repeat f7c36e2e66de0858a50919c951318b5051ac76b2a7c10e3cb9758580e492b057 PASS
+C 1 1522 1522 1522 1522 first 603a306702a7f7987774cecef698850743929e5a3ac9f8baa7e5363a9a6181ac repeat 603a306702a7f7987774cecef698850743929e5a3ac9f8baa7e5363a9a6181ac PASS
+C 2 1502 1502 1502 1502 first dc4593b8ded72c0f50440953f952ea16ea08f5f7ba316c3961c27668515f1835 repeat dc4593b8ded72c0f50440953f952ea16ea08f5f7ba316c3961c27668515f1835 PASS
+C 3 1501 1501 1501 1501 first a346d2a32b011931a55f21adee90f2e3489fc5202387435c7d4e4a7902aa353f repeat a346d2a32b011931a55f21adee90f2e3489fc5202387435c7d4e4a7902aa353f PASS
+D 1 1522 1522 1522 1522 first 603a306702a7f7987774cecef698850743929e5a3ac9f8baa7e5363a9a6181ac repeat 603a306702a7f7987774cecef698850743929e5a3ac9f8baa7e5363a9a6181ac PASS
+D 2 1502 1502 1502 1502 first dc4593b8ded72c0f50440953f952ea16ea08f5f7ba316c3961c27668515f1835 repeat dc4593b8ded72c0f50440953f952ea16ea08f5f7ba316c3961c27668515f1835 PASS
+D 3 1501 1501 1501 1501 first a346d2a32b011931a55f21adee90f2e3489fc5202387435c7d4e4a7902aa353f repeat a346d2a32b011931a55f21adee90f2e3489fc5202387435c7d4e4a7902aa353f PASS
+
+Model excerpts per run (e- and e+ msc)
+
+results/logs/A_first_1.log
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/A_first_2.log
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/A_first_3.log
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/A_repeat_1.log
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/A_repeat_2.log
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/A_repeat_3.log
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/B_first_1.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/B_first_2.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/B_first_3.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/B_repeat_1.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/B_repeat_2.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/B_repeat_3.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+e+
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=42 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=42 100 MeV - 100 TeV
+
+results/logs/C_first_1.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/C_first_2.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/C_first_3.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/C_repeat_1.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/C_repeat_2.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/C_repeat_3.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/D_first_1.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/D_first_2.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/D_first_3.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/D_repeat_1.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/D_repeat_2.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+
+results/logs/D_repeat_3.log
+      BetheHeitler5D : Emin=    0 eV  Emax=  100 TeV  ModifiedTsai
+e-
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
+e+
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
